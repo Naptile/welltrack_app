@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'myapp/css/stats.css' %}">
+
+<div class="weekly-summary-container">
+    <h2 class="weekly-summary-title">Weekly Stats Summary</h2>
+
+    <div class="weekly-summary">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_workouts }}</div>
+            <div class="stat-label">Workouts Completed</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">{{ total_minutes }}</div>
+            <div class="stat-label">Minutes Trained</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">{{ total_calories }}</div>
+            <div class="stat-label">Calories Burned</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">{{ average_heart_rate }}</div>
+            <div class="stat-label">Avg Heart Rate</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

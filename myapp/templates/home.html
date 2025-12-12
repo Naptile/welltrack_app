@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WellTrack Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- NAVBAR -->
+ <nav class="navbar">
+    <div class="nav-left">
+        <h2 class="logo">WellTrack</h2>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'profile'%}">Profile</a></li>
+        <li><a href="/logout/">Logout</a></li>
+    </ul>
+ </nav>
+
+    <div class="container">
+        <h1>Welcome, {{ request.user.username }}</h1>
+
+        <!-- Quick Summary Cards -->
+        <div class="cards">
+            <div class="card">
+                <h2>Sleep (Last 7 Days)</h2>
+                <ul>
+                    {% for sleep in latest_sleep %}
+                        <li>{{ sleep.date }} — {{ sleep.hours }} h</li>
+                    {% empty %}
+                        <li>No data yet</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'add_sleep' %}">Add Sleep</a>
+            </div>
+
+            <div class="card">
+                <h2>Water Intake</h2>
+                <ul>
+                    {% for water in latest_water %}
+                        <li>{{ water.date }} — {{ water.liters }} L</li>
+                    {% empty %}
+                        <li>No data yet</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'add_water' %}">Add Water</a>
+            </div>
+
+            <div class="card">
+                <h2>Activity</h2>
+                <ul>
+                    {% for activity in latest_activity %}
+                        <li>{{ activity.date }} — {{ activity.activity }} ({{ activity.duration_minutes }} min)</li>
+                    {% empty %}
+                        <li>No data yet</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'add_activity' %}">Add Activity</a>
+            </div>
+
+            <div class="card">
+                <h2>Mood</h2>
+                <ul>
+                    {% for mood in latest_mood %}
+                        <li>{{ mood.date }} — {{ mood.mood }}</li>
+                    {% empty %}
+                        <li>No data yet</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'add_mood' %}">Add Mood</a>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts">
+            <div class="chart-card">
+                <h3>Sleep Hours (Last 7 Days)</h3>
+                <canvas id="sleepChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Water Intake (Liters)</h3>
+                <canvas id="waterChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Activity Duration (Minutes)</h3>
+                <canvas id="activityChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Mood Distribution (Last 7 Days)</h3>
+                <canvas id="moodChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pass Django data safely as JSON -->
+    {{ sleep_dates|json_script:"sleep-dates" }}
+    {{ sleep_hours|json_script:"sleep-hours" }}
+    {{ water_dates|json_script:"water-dates" }}
+    {{ water_liters|json_script:"water-liters" }}
+    {{ activity_dates|json_script:"activity-dates" }}
+    {{ activity_minutes|json_script:"activity-minutes" }}
+    {{ mood_labels|json_script:"mood-labels" }}
+    {{ mood_values|json_script:"mood-values" }}
+
+    <!-- Chart.js Script -->
+    <script>
+        // Parse JSON data
+        const sleepLabels = JSON.parse(document.getElementById('sleep-dates').textContent);
+        const sleepDataValues = JSON.parse(document.getElementById('sleep-hours').textContent);
+
+        const waterLabels = JSON.parse(document.getElementById('water-dates').textContent);
+        const waterDataValues = JSON.parse(document.getElementById('water-liters').textContent);
+
+        const activityLabels = JSON.parse(document.getElementById('activity-dates').textContent);
+        const activityDataValues = JSON.parse(document.getElementById('activity-minutes').textContent);
+
+        const moodLabels = JSON.parse(document.getElementById('mood-labels').textContent);
+        const moodDataValues = JSON.parse(document.getElementById('mood-values').textContent);
+
+        // Generic function for bar charts
+        function createBarChart(canvasId, labels, data, color) {
+            return new Chart(
+                document.getElementById(canvasId),
+                {
+                    type: 'bar',
+                    data: { 
+                        labels: labels, 
+                        datasets: [{ 
+                            label: '', 
+                            data: data, 
+                            backgroundColor: color, 
+                            borderColor: color, 
+                            borderWidth: 1, 
+                            borderRadius: 5 
+                        }] 
+                    },
+                    options: { 
+                        responsive: true, 
+                        plugins: { legend: { display: false } }, 
+                        scales: { y: { beginAtZero: true } } 
+                    }
+                }
+            );
+        }
+
+        // Create bar charts
+        createBarChart('sleepChart', sleepLabels, sleepDataValues, 'rgba(13, 110, 253, 0.6)');
+        createBarChart('waterChart', waterLabels, waterDataValues, 'rgba(40, 167, 69, 0.6)');
+        createBarChart('activityChart', activityLabels, activityDataValues, 'rgba(255, 193, 7, 0.6)');
+
+        // Mood Pie Chart
+        const moodChart = new Chart(
+            document.getElementById('moodChart'),
+            {
+                type: 'pie',
+                data: {
+                    labels: moodLabels,
+                    datasets: [{
+                        data: moodDataValues,
+                        backgroundColor: [
+                            'rgba(13, 110, 253, 0.6)',
+                            'rgba(40, 167, 69, 0.6)',
+                            'rgba(255, 193, 7, 0.6)',
+                            'rgba(220, 53, 69, 0.6)',
+                            'rgba(108, 117, 125, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(13, 110, 253, 1)',
+                            'rgba(40, 167, 69, 1)',
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(220, 53, 69, 1)',
+                            'rgba(108, 117, 125, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            }
+        );
+    </script>
+</body>
+</html>

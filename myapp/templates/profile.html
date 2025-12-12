@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile – WellTrack</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR (reuse the same design) -->
+<nav class="navbar">
+    <div class="nav-left">
+        <h2 class="logo">WellTrack</h2>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'profile' %}" class="active">Profile</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+        <li><a href="{% url 'edit_profile' %}">Edit Profile</a></li>
+    </ul>
+</nav>
+
+<!-- PROFILE CARD -->
+<div class="profile-container">
+    <div class="profile-card">
+
+        <div class="avatar">
+            {{ user.username|first|upper }}
+        </div>
+
+        <h2>{{ user.username }}</h2>
+        <p class="email">{{ user.email }}</p>
+
+        <div class="details">
+            <p><strong>Joined:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+        </div>
+
+        <a class="edit-btn" href="#">Edit Profile</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Water Intake{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Add Water Intake</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn-primary" type="submit">Save</button>
+    </form>
+</div>
+{% endblock %}

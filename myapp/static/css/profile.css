@@ -1,0 +1,128 @@
+/* Center screen layout */
+body {
+    margin: 0;
+    background: #f6f8fb;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* NAVBAR (same style as home.css) */
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    padding: 15px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0d6efd;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #333;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background: #0d6efd;
+    color: white;
+}
+
+/* PROFILE CARD */
+.profile-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.profile-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    background: #0d6efd;
+    color: white;
+    font-size: 40px;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+}
+
+.profile-card h2 {
+    margin: 10px 0;
+    font-size: 26px;
+    color: #222;
+}
+
+.email {
+    font-size: 15px;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.details {
+    margin-top: 15px;
+    font-size: 15px;
+    color: #333;
+}
+
+.edit-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 20px;
+    background: #0d6efd;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background: #0056d2;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .profile-card {
+        padding: 25px;
+    }
+
+    .avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 32px;
+    }
+}

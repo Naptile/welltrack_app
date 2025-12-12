@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellTrack - Your Personal Wellness Tracker</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+       
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>WellTrack</h1>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#charts">Charts</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h2>Track Your Wellness, Improve Your Life</h2>
+        <p>WellTrack is your personal health companion, helping you monitor daily wellness activities such as sleep, water intake, workouts, and emotional well-being. Stay motivated and see your progress over time.</p>
+        <a href="{% url 'signup' %}" class="btn">Get Started</a>
+    </section>
+
+
+
+    <!-- Live Wellness Dashboard -->
+{% if user.is_authenticated %}
+<section class="dashboard" id="dashboard">
+    <h2>Welcome, {{ user.username }}! Your Wellness Summary</h2>
+    <div class="dashboard-cards">
+        <div class="card">
+            <i class="fas fa-dumbbell"></i>
+            <h3>Workouts Completed</h3>
+            <p>{{ weekly_summary.workouts_completed }}</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-tint"></i>
+            <h3>Water Intake (Glasses)</h3>
+            <p>{{ weekly_summary.water_intake }}</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-bed"></i>
+            <h3>Sleep Hours</h3>
+            <p>{{ weekly_summary.sleep_hours }}</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-smile"></i>
+            <h3>Mood Score</h3>
+            <p>{{ weekly_summary.mood_score }}</p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="feature">
+            <i class="fas fa-bed"></i>
+            <h3>Sleep Tracking</h3>
+            <p>Monitor your sleep patterns and improve your rest for better overall health.</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-tint"></i>
+            <h3>Water Intake</h3>
+            <p>Log your daily water intake to stay hydrated and energized.</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-dumbbell"></i>
+            <h3>Physical Activity</h3>
+            <p>Keep track of your workouts and steps to stay active and fit.</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-smile"></i>
+            <h3>Emotional Well-Being</h3>
+            <p>Record your mood and mental health to achieve a balanced lifestyle.</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About WellTrack</h2>
+        <p>WellTrack is developed using Django for its reliability, scalability, and rapid development capabilities. By logging daily health metrics, users can track long-term patterns and identify areas for improvement. The platform aligns with the United Nations Sustainable Development Goal (SDG) 3: Good Health and Well-Being.</p>
+        <p>It provides a mobile-responsive, secure, and intuitive interface, making wellness tracking easy and motivating. Users can view analytics, weekly summaries, and visual trends to better understand their habits and progress.</p>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts" id="charts">
+        <div class="chart-container">
+            <h3>Weekly Workouts</h3>
+            <canvas id="workoutsChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>Water Intake</h3>
+            <canvas id="waterChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2>What Our Users Say</h2>
+        <div class="testimonial">"WellTrack helped me stay consistent with my workouts and improved my overall energy!" – Jane D.</div>
+        <div class="testimonial">"I love logging my water intake and sleep patterns – it's fun and motivating!" – Mark P.</div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Start Your Wellness Journey Today!</h2>
+        <a href="{% url 'signup' %}">Sign Up Now</a>
+        <a href="{% url 'login' %}">Login</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 WellTrack. All rights reserved. | <a href="#about">Learn More</a>
+    </footer>
+
+    <!-- JS for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const workoutsChart = new Chart(document.getElementById('workoutsChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+                datasets: [{
+                    label: 'Workouts Completed',
+                    data: [1,2,1,3,2,2,4],
+                    backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                    borderColor: 'rgba(76, 175, 80, 1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+
+        const waterChart = new Chart(document.getElementById('waterChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+                datasets: [{
+                    label: 'Glasses of Water',
+                    data: [8,6,7,9,8,7,10],
+                    backgroundColor: 'rgba(76, 175, 80, 0.6)'
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+    </script>
+</body>
+</html>

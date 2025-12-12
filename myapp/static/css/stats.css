@@ -1,0 +1,67 @@
+/* Container for the weekly summary */
+.weekly-summary-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Title */
+.weekly-summary-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333333;
+}
+
+/* Container for stat cards */
+.weekly-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Individual stat card */
+.weekly-summary .stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 220px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect */
+.weekly-summary .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* Stat number */
+.stat-card .stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #4CAF50; /* Green accent */
+    margin-bottom: 10px;
+}
+
+/* Stat label */
+.stat-card .stat-label {
+    font-size: 1rem;
+    color: #555555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .weekly-summary {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .weekly-summary .stat-card {
+        width: 80%;
+    }
+}
